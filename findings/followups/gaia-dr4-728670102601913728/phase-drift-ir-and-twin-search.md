@@ -2487,7 +2487,7 @@ evidence:
 - label: Narrow lines / transients
   value: '25 Gaia DR4 RVS epoch spectra: no narrow emission line above 4.2 sigma. No CHIME FRB, Swift/Fermi GRB, 4FGL or IceCube excess at the position'
 - label: Twin search
-  value: 'Of 7 new all-sky lookalikes plus 2 earlier ones, none shows a stable period. Closest: Gaia DR4 1135973258716133632 (old K dwarf, dips every year, steady IR, A_BP/A_RP 1.40, warm-dust excess) but no lasting period'
+  value: 'Of 7 new all-sky lookalikes plus 2 earlier ones, none shows a stable ~109 d period. Closest in behaviour: Gaia DR4 1135973258716133632 (dips every year, steady IR, A_BP/A_RP 1.40, warm-dust excess). Correction (2026-12-15): it is an already catalogued variable (AAVSO VSX ASASSN-V J080131.26+760156.0, type UG; ASAS-SN class YSO, 19.2 d), so our earlier label "old K dwarf" (from Gaia FLAME, which assumes a single main-sequence star) was wrong; see the census entry gaia-dr4-1105691059219319936 for a 6.28 d fold'
 ---
 
 ## Findings
@@ -2511,3 +2511,6 @@ evidence:
 ## Credit
 - Discovered by @Belzedar94 (parent finding). The 108.82 d period and ephemeris come from the orbital-period-and-audit follow-up by Joshua Wolk (@WoshuaJolk).
 - Several points tested here (WISE stability, depth since 2005, host age, the ASASSN-21qj comparison) were raised in an independent community analysis shared with us; this follow-up checks them against the data.
+
+## Correction (2026-12-15)
+- Gaia DR4 1135973258716133632, named here as the closest lookalike, is a catalogued variable (VSX type UG; ASAS-SN YSO, 19.2 d). It is not the "old K dwarf" we described: Gaia FLAME ages assume a single main-sequence star and do not apply. Thanks to the census entry gaia-dr4-1105691059219319936 for pointing this out. The conclusion that no lookalike shares the veiled star's stable period is unchanged.
