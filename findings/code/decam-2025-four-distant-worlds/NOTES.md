@@ -16,7 +16,14 @@
 - Its a and e come from a direct scan. The 68% ranges are a 43-47 au and e 0.08-0.30. At 95%, a is 43-53 au, or 43-62 au without the weak preference for round orbits.
 - Older images searched without a convincing detection: 2014 images covering about half of its possible path, and shallower ones from 2018 to 2021. This does not rule the object out.
 
-**Resonance.** Eight runs of 10 million years with the four giant planets (`resonance.py`). The angle 2 x mean longitude of the object - mean longitude of Neptune - longitude of perihelion stays between 62.9 and 118.3 degrees.
+**Resonances.** Eight integrations of 10 million years per object with the four giant planets (`resonance.py`, `resonance.json`).
+- TNO-CAND-22, 2:1: the angle stays between 62.9 and 118.3 degrees in all eight.
+- 2015 FJ401, 5:3: the angle takes all values evenly, so it is not in this resonance. With e 0.035 and i 1.6 degrees it is a cold classical object.
+- 2019 CZ30, 5:3: in seven of eight runs the angle spends more than 80% of the time within 120 degrees of 180 (67% would be random), but it passes through nearly all values in every run. It is at the edge of the resonance.
+
+**Fit quality.** chi2 / degrees of freedom: TNO-CAND-22 36.6/34, TNO-CAND-21 10.5/10, 2015 FJ401 25.6/48, 2019 CZ30 33.7/30.
+
+**Brightness.** i magnitudes are the means of the two half-night stacks of 2025-02-20 in `positions.csv`, from image zero points.
 
 **Known-object check.** Our positions were fitted together with the published ones of poorly tracked objects near each path. A search by distance on the sky alone misses these, because their predicted places can be off by a degree or more.
 
