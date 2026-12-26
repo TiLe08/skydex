@@ -75,6 +75,8 @@ reproduce:
     label: TNO-CAND-22 followed for 10 million years
   - path: findings/code/decam-2025-four-distant-worlds/resonance.json
     label: Resonance angle in eight test runs
+  - path: findings/code/decam-2025-four-distant-worlds/NOTES.md
+    label: Weak detections, dropped images, controls and searches that found nothing
   repo: null
   data_inputs: NOIRLab Astro Data Archive, DECam programs 2024B-614257, 2014A-0415, 2016A-0397, 2017A-0367, 2019A-0332 and 2020A-0353; MPC observations of 2015 FJ401 and 2019 CZ30
 credit:
@@ -96,18 +98,16 @@ reported_to: "not yet"
 ---
 
 ## Plain-language summary
-We added up dozens of public telescope images along the paths of slow-moving objects, and four faint icy worlds beyond Neptune appeared. Two match nothing we could find in public lists, so they may be new. The other two had been seen for only 11 days in 2015 and two months in 2019, too briefly to find them easily again. One of the possibly new ones also shows up in images back to 2014. On average, it circles the Sun once for every two orbits of Neptune.
+We added up dozens of public telescope images along the paths of slow-moving objects and found four faint icy worlds beyond Neptune. Two match nothing in public lists, so they may be new. The other two had been seen for only 11 days in 2015 and two months in 2019, too briefly to find them easily again. One of the possibly new ones is also in images back to 2014. On average, it circles the Sun once for every two orbits of Neptune.
 
 ## Introduction
-Many distant objects are designated from weeks of data and then effectively lost. The same images that show new objects can also bring lost ones back.
+Many distant objects are designated from weeks of data and then effectively lost. Images that show new objects can also bring lost ones back.
 
 ## Methods
-Gemini shifted and stacked images from DECam program 2024B-614257. Claude measured every position again from the raw images, with each 2025 night split into two stacks that share no image. Stacks from other nights at the same places and motions show nothing (2019 CZ30 on 2025-03-10 had no such comparison).
-
-For TNO-CAND-22 we searched older DECam images along its possible paths. Each detection had to be absent from images of the same spot at other times, and look like a star rather than a cosmic ray in the raw pixels. To look for known objects, we fitted our positions together with published ones of poorly tracked objects near each path.
+Gemini shifted and stacked images from DECam program 2024B-614257. Claude measured every position again from the raw images, with each 2025 night split into two independent stacks. We searched older DECam images for TNO-CAND-22, and fitted all positions together with published ones of poorly tracked objects nearby.
 
 ## Results
-All four objects appear in both halves of all four 2025 nights. The orbits fit with typical errors of 0.05 to 0.13 arcsec.
+All four objects appear in both halves of all four 2025 nights.
 
 | Object | Sun distance 2025 (au) | a (au) | e | i (deg) | chi2 / dof |
 |---|---|---|---|---|---|
@@ -116,14 +116,14 @@ All four objects appear in both halves of all four 2025 nights. The orbits fit w
 | 2015 FJ401 | 43.35 | 42.682 ± 0.004 | 0.0351 | 1.5612 | 25.6 / 48 |
 | 2019 CZ30 | 39.05 | 42.260 ± 0.004 | 0.109 | 14.595 | 33.7 / 30 |
 
-Ranges are 68%. TNO-CAND-22 was found in 2014, 2016, 2017 and 2020. Each year lies within about 0.4 arcsec of where the other years put it. In eight 10-million-year runs, its 2:1 resonance angle with Neptune swings only between 63 and 118 degrees.
+Ranges are 68%. TNO-CAND-22 was found in 2014, 2016, 2017 and 2020, each time within about 0.4 arcsec of where the other years put it. In eight 10-million-year runs, it stays in Neptune's 2:1 resonance.
 
-The 2017-2025 orbit of 2015 FJ401 predicts its 2015 positions to within 0.3 arcsec. For 2019 CZ30, none of 300 random shifts of the 2025 positions came close to fitting (best chi2 3,326, against 33.7).
+The 2017-2025 orbit of 2015 FJ401 predicts its 2015 positions to within 0.3 arcsec. For 2019 CZ30, none of 300 random shifts of the 2025 positions came close to fitting.
 
 ## Discussion
-TNO-CAND-21 has only 37 days of data. Its distance and tilt are solid, but its orbit size is not: the 95% range is 43 to 53 au, and 43 to 62 au without our weak preference for round orbits. We therefore don't assign it to a class. A search of 2014 images covering about half of its possible path, and of shallower ones from 2018 to 2021, found nothing convincing. That doesn't rule it out. New images in spring 2027 would settle its orbit.
+TNO-CAND-21 has only 37 days of data. Its distance and tilt are solid, but its orbit size is not (43 to 53 au at 95%), so we don't assign it to a class. We didn't find it in the older images we searched, which cover only part of its possible path. New images in spring 2027 would settle its orbit.
 
-The weakest stacks reach only signal-to-noise 4.3 to 5.8 (2019 CZ30 in 2025, TNO-CAND-22 in 2016). Older positions of 2015 FJ401 and TNO-CAND-22 come mostly from single exposures. For TNO-CAND-22, 2017 rests on one image, because a cosmic ray crosses the object in the second. One 2020 image was dropped because of a faint star underneath. We left out two more objects from the same images because their evidence is still incomplete.
+The older positions of TNO-CAND-22 are weaker than those of 2025. Most come from single exposures, and 2017 rests on one image. Both possibly new objects could still match something found by others but not yet published.
 
 ## Corrections
-- 2026-12-26: TNO-CAND-22 now has an orbit from 2014 to 2025 instead of a 37-day arc. The first version gave a 47-50 au and e 0.08-0.25, and the new values lie inside those ranges. The ranges of TNO-CAND-21 now come from a direct scan (e 0.08-0.30, before 0.10-0.30).
+- 2026-12-26: TNO-CAND-22's orbit now spans 2014 to 2025 (before: 37 days, a 47-50 au). TNO-CAND-21's ranges now come from a direct scan.
