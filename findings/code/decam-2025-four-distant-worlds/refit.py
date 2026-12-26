@@ -2,9 +2,12 @@
 
 Usage: python3 refit.py      needs numpy, scipy, astropy; about two minutes on four cores; writes orbits.csv, results.json
 Barycentric two-body motion with light time (Sun plus planets as one mass). Every orbit carries a weak preference for
-low eccentricity (Gaussian, width 0.25), which matters only for TNO-CAND-21 with its 37-day arc.
+low eccentricity (Gaussian, width 0.25), which matters only for TNO-CAND-21 with its 37-day arc. Its ranges of a and e come
+from a direct scan (chi2 rising by 1 and 4); the ranges of the others come from the covariance of the fit.
+Position errors in positions.csv have floors of 0.05 arcsec (2025 stacks) and 0.07 to 0.1 arcsec (older images).
 Tests: (1) each 2025 night left out of the fit and predicted, and for TNO-CAND-22 each older year too,
-(2) 2015 FJ401: its March 2015 positions predicted from 2017-2025 alone, (3) 2019 CZ30: the 2025 positions moved to 300 random places, counting fits as good as the real one.
+(2) 2015 FJ401: its March 2015 positions predicted from 2017-2025 alone,
+(3) 2019 CZ30: the 2025 positions moved to 300 random places, counting fits as good as the real one.
 """
 import csv
 import json
@@ -117,6 +120,25 @@ def fit(tdb, site, sky, sig, core):
     return *best, t0
 
 
+def scan(p, t0, tdb, site, sky, sig, key, grid, width=E_WIDTH):
+    """Best chi2 (including the eccentricity preference) when one element is held at each grid value; ranges where it rises by 1 and 4."""
+    cost, start = np.full(len(grid), np.nan), int(np.argmin(np.abs(grid-elements(p, t0)[key])))
+    for way in (range(start, len(grid)), range(start, -1, -1)):
+        x = p
+        for j in way:
+            f = lambda z: np.r_[(residuals(x+z*SCALE, t0, tdb, site, sky)/sig).ravel(), elements(x+z*SCALE, t0)['e']/width,
+                                (elements(x+z*SCALE, t0)[key]-grid[j])/1e-4/grid[j]]
+            m = least_squares(f, np.zeros(6), x_scale='jac', max_nfev=200)
+            x, cost[j] = x+m.x*SCALE, 2*m.cost
+    low = np.nanmin(cost)
+    ends = {}
+    for name, rise in (('68_percent', 1), ('95_percent', 4)):
+        inside = np.where(cost < low+rise)[0]
+        ends[name] = [round(float(grid[inside[0]]), 3), round(float(grid[inside[-1]]), 3)]
+    return dict(**ends, grid=[round(float(grid[0]), 3), round(float(grid[-1]), 3)],
+                chi2_at_grid_ends=[round(float(cost[0]), 1), round(float(cost[-1]), 1)])
+
+
 def moved(job):
     tdb, site, sky, sig, core, shift = job
     sky = sky.copy()
@@ -153,6 +175,11 @@ def main():
             q, _, _, t = fit(tdb[keep], site[keep], sky[keep], sig[keep], new[keep])
             miss = residuals(q, t, tdb[~keep], site[~keep], sky[~keep])
             out['miss_when_night_left_out_arcsec'][Time(k, format='mjd').strftime('%Y-%m-%d')] = miss.round(2).tolist()
+        if name == 'TNO-CAND-21':     # short arc: errors are not symmetric, so a and e are scanned directly
+            out['scan'] = {'a': scan(p, t0, tdb, site, sky, sig, 'a', np.arange(37, 80.1, .25)),
+                           'e': scan(p, t0, tdb, site, sky, sig, 'e', np.arange(.01, .6, .01)),
+                           'a_without_preference': scan(p, t0, tdb, site, sky, sig, 'a', np.arange(37, 80.1, .25), 1e3)}
+            rng68.update({k: out['scan'][k]['68_percent'] for k in ('a', 'e')})
         if name == 'TNO-CAND-22':
             year = np.array([int(Time(m, format='mjd').strftime('%Y')) for m in mjd])
             out['miss_when_year_left_out_arcsec'] = {}
