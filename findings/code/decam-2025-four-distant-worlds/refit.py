@@ -2,9 +2,9 @@
 
 Usage: python3 refit.py      needs numpy, scipy, astropy; about two minutes on four cores; writes orbits.csv, results.json
 Barycentric two-body motion with light time (Sun plus planets as one mass). Every orbit carries a weak preference for
-low eccentricity (Gaussian, width 0.25), which matters only for the two objects with a 37-day arc.
-Tests: (1) each 2025 night left out of the fit and predicted, (2) 2015 FJ401: its March 2015 positions predicted from
-2017-2025 alone, (3) 2019 CZ30: the 2025 positions moved to 300 random places, counting fits as good as the real one.
+low eccentricity (Gaussian, width 0.25), which matters only for TNO-CAND-21 with its 37-day arc.
+Tests: (1) each 2025 night left out of the fit and predicted, and for TNO-CAND-22 each older year too,
+(2) 2015 FJ401: its March 2015 positions predicted from 2017-2025 alone, (3) 2019 CZ30: the 2025 positions moved to 300 random places, counting fits as good as the real one.
 """
 import csv
 import json
@@ -140,7 +140,8 @@ def main():
         p, chi2, jac, t0 = fit(tdb, site, sky, sig, new)
         el, res = elements(p, t0), residuals(p, t0, tdb, site, sky)
         rng = np.random.default_rng(1)
-        cov = np.linalg.pinv(jac.T@jac, rcond=1e-15)
+        _, sv, vt = np.linalg.svd(jac, full_matrices=False)
+        cov = (vt.T/sv**2)@vt
         draw = [elements(p+z*SCALE, t0) for z in rng.multivariate_normal(np.zeros(6), cov, 3000, check_valid='ignore')]
         draw = [d for d in draw if d['a'] > 0 and d['e'] < .9]
         rng68 = {k: np.percentile([d[k] for d in draw], [16, 84]).round(5).tolist() for k in ('a', 'e', 'i', 'node', 'r')}
@@ -152,6 +153,14 @@ def main():
             q, _, _, t = fit(tdb[keep], site[keep], sky[keep], sig[keep], new[keep])
             miss = residuals(q, t, tdb[~keep], site[~keep], sky[~keep])
             out['miss_when_night_left_out_arcsec'][Time(k, format='mjd').strftime('%Y-%m-%d')] = miss.round(2).tolist()
+        if name == 'TNO-CAND-22':
+            year = np.array([int(Time(m, format='mjd').strftime('%Y')) for m in mjd])
+            out['miss_when_year_left_out_arcsec'] = {}
+            for k in np.unique(year[~new]):
+                keep = year != k
+                q, _, _, t = fit(tdb[keep], site[keep], sky[keep], sig[keep], new[keep])
+                miss = residuals(q, t, tdb[~keep], site[~keep], sky[~keep])
+                out['miss_when_year_left_out_arcsec'][int(k)] = miss.round(2).tolist()
         if name == '2015 FJ401':
             keep = mjd > 57500
             q, _, _, t = fit(tdb[keep], site[keep], sky[keep], sig[keep], new[keep])

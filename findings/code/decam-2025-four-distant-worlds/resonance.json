@@ -1,0 +1,61 @@
+{
+ "years": 10000000.0,
+ "copies": [
+  {
+   "copy": 0,
+   "angle_min_deg": 64.2,
+   "angle_max_deg": 117.0,
+   "a_min_au": 47.531,
+   "a_max_au": 47.654
+  },
+  {
+   "copy": 1,
+   "angle_min_deg": 63.7,
+   "angle_max_deg": 116.0,
+   "a_min_au": 47.527,
+   "a_max_au": 47.656
+  },
+  {
+   "copy": 2,
+   "angle_min_deg": 63.9,
+   "angle_max_deg": 115.8,
+   "a_min_au": 47.534,
+   "a_max_au": 47.649
+  },
+  {
+   "copy": 3,
+   "angle_min_deg": 62.9,
+   "angle_max_deg": 118.3,
+   "a_min_au": 47.529,
+   "a_max_au": 47.653
+  },
+  {
+   "copy": 4,
+   "angle_min_deg": 64.5,
+   "angle_max_deg": 114.8,
+   "a_min_au": 47.531,
+   "a_max_au": 47.652
+  },
+  {
+   "copy": 5,
+   "angle_min_deg": 64.3,
+   "angle_max_deg": 115.5,
+   "a_min_au": 47.529,
+   "a_max_au": 47.652
+  },
+  {
+   "copy": 6,
+   "angle_min_deg": 63.4,
+   "angle_max_deg": 116.1,
+   "a_min_au": 47.53,
+   "a_max_au": 47.652
+  },
+  {
+   "copy": 7,
+   "angle_min_deg": 64.3,
+   "angle_max_deg": 116.6,
+   "a_min_au": 47.532,
+   "a_max_au": 47.655
+  }
+ ]
+}
