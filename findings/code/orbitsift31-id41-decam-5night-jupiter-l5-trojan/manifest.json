@@ -1,0 +1,14 @@
+{
+  "measurements.csv": {
+    "bytes": 2104,
+    "sha256": "c77b45128f4b2e0f032add202750df0b05beab794d18d49c206d178aa370f013"
+  },
+  "mpc80_w84.txt": {
+    "bytes": 1476,
+    "sha256": "6d36693d3261afa32728e221e55d9a821003e89d4f4fd0384f2307e532a1fcfc"
+  },
+  "ades_w84.psv": {
+    "bytes": 1959,
+    "sha256": "6e8413382c27b6535c5da9b3151b3945f84ca0598e2f0844a5e3cf0dc87acfdd"
+  }
+}
